@@ -35,7 +35,11 @@ irm https://sklo.app/i.ps1 | iex
 npx sklo-cli init
 ```
 
-Look first, change nothing:
+Requirements: Python 3.9+ (Node 18+ only for `npx`) and a Sklo account. Sign-in happens in your browser; every new account gets a 15-day Pro trial with no card, then the Free plan covers 2 connected apps or integrations.
+
+**AI agents:** don't run the one-liners above yourself; they wait up to 5 minutes for a browser sign-in. Follow the non-blocking flow in https://sklo.app/install.md (or the [agent skill](skills/sklo/SKILL.md)).
+
+Look first. This downloads the runtime into `~/.config/sklo/` and creates the `~/.local/bin/sklo` command, but changes no AI tool config:
 
 ```sh
 curl -fsSL https://sklo.app/i | SKLO_NO_INIT=1 sh
@@ -44,7 +48,7 @@ curl -fsSL https://sklo.app/i | SKLO_NO_INIT=1 sh
 
 Connect only some tools: `~/.local/bin/sklo init --target cursor,claude-code,codex`. Valid targets: `detected`, `cursor`, `claude-code`, `codex`, `antigravity`, `opencode`, `pi`, `claude-desktop`, `chatgpt-desktop`.
 
-The installer adds a small, SHA-256 verified, pure-Python (standard library only) runtime to `~/.config/sklo/runtime/radar/`, backs up each config file before editing it, adds only its own `sklo` entry, and checks everything with `sklo doctor`. Sign-in happens in your browser. There is a free plan, and every new account starts with a 15-day Pro trial, no card needed.
+The installer adds a small, SHA-256 verified, pure-Python (standard library only) runtime to `~/.config/sklo/runtime/radar/`, backs up each config file before editing it, adds only its own `sklo` entry, and checks everything with `sklo doctor`. Connecting Claude Code or Claude Desktop also adds a short Sklo block to `~/.claude/CLAUDE.md`, Codex to `~/.codex/AGENTS.md`, and Antigravity to `~/.gemini/GEMINI.md` and its `AGENTS.md` (backed up first, removed by `sklo uninstall`).
 
 ## Connect web and mobile AI (no install)
 

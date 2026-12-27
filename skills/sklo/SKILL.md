@@ -9,15 +9,15 @@ Sklo gives each user or team an isolated Memory Vault. Native lifecycle hooks ad
 
 ## Installing or connecting Sklo for the user
 
-Follow the official playbook at **https://sklo.app/install.md** step by step. It is written for agents. In short:
+Follow the official playbook at **https://sklo.app/install.md** step by step. It is written for agents. Sklo needs **Python 3.9+** (Node 18+ only for `npx`). Never run the bare one-liners (`curl -fsSL https://sklo.app/i | sh`, `irm https://sklo.app/i.ps1 | iex`, `npx sklo-cli init`): they wait up to 5 minutes for a browser sign-in. In short:
 
-1. **Look first, change nothing.** Install the runtime without connecting anything, then detect tools:
+1. **Look first.** Download the runtime and the `~/.local/bin/sklo` command without changing any AI tool config, then detect tools:
    - macOS / Linux / WSL: `curl -fsSL https://sklo.app/i | SKLO_NO_INIT=1 sh` then `~/.local/bin/sklo init --detect-only --json`
    - Windows (PowerShell): `$env:SKLO_NO_INIT='1'; irm https://sklo.app/i.ps1 | iex` then `& "$HOME\.local\bin\sklo.cmd" init --detect-only --json`
    - Node 18+ (any OS): `npx sklo-cli init --detect-only --json`. This also installs the `~/.local/bin/sklo` command used below.
 2. **Ask the user** which detected tools to connect. Do not connect tools they did not approve.
-3. **Sign in without blocking:** run `~/.local/bin/sklo login --start --json`, give the user the `auth_url` from the output, and wait for them to approve in the browser. A Sklo account is needed; new accounts start with a free 15-day Pro trial and no card.
-4. **Connect and verify:** `~/.local/bin/sklo init --target <approved,targets> --auth-code <code> --json`. This runs `sklo doctor` and returns the result.
+3. **Sign in without blocking:** run `~/.local/bin/sklo login --start --json`, give the user the `auth_url` from the output, and wait for them to approve in the browser. A Sklo account is needed; new accounts start with a free 15-day Pro trial and no card. After the trial the Free plan covers 2 connected apps or integrations, so tell the user before connecting more than 2 tools.
+4. **Connect and verify:** `~/.local/bin/sklo init --target <approved,targets> --auth-code <code> --json`. This runs `sklo doctor` and returns the result. It also adds a short, backed-up Sklo block to the tool's instruction file (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, or `~/.gemini/GEMINI.md` and Antigravity's `AGENTS.md`); tell the user.
 5. **Check it worked:** run `~/.local/bin/sklo doctor --json` and confirm it returns `"ok": true`. If it does not, read the failing check in the output and fix that before telling the user it is done.
 6. Tell the user what is connected. Open apps may need a reload (Claude Desktop shows "Config changed" next to Connectors), or a new chat.
 
@@ -25,7 +25,7 @@ Valid targets: `detected`, `cursor`, `claude-code`, `codex`, `antigravity`, `ope
 
 For web and mobile AI apps (ChatGPT, Claude, Gemini Developer Mode, any MCP client), no install is needed: add the remote MCP server `https://sklo.app/mcp` as a custom connector. It uses OAuth 2.1 with Dynamic Client Registration and PKCE, so the Client ID and Secret stay blank.
 
-Team and knowledge sources (Slack, Linear, Fireflies.ai, webhooks, Obsidian, Notion, GitHub) are connected by the user at https://sklo.app/login → **Connectors**.
+Team and knowledge sources (Slack, Linear, Fireflies.ai, webhooks, Obsidian, Notion, GitHub) are connected by the user at https://sklo.app/app/plugins.
 
 ## Using Sklo once it is connected
 

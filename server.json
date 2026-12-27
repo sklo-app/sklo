@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "app.sklo/sklo",
+  "name": "app.sklo/memory",
   "title": "Sklo — Shared AI Memory Vault",
   "description": "Shared AI memory across Cursor, Claude, ChatGPT, Codex, Gemini, Slack & meetings. Hooks + MCP.",
   "version": "3.4.5",
