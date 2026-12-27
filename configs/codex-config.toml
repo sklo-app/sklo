@@ -1,0 +1,6 @@
+# Add to ~/.codex/config.toml, then sign in with: codex mcp login sklo
+# (Same as: codex mcp add sklo --url https://sklo.app/mcp)
+# Remote MCP only (search tools). For automatic before-turn recall, use the installer instead:
+#   curl -fsSL https://sklo.app/i | sh -s -- --target codex
+[mcp_servers.sklo]
+url = "https://sklo.app/mcp"

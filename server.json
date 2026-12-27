@@ -1,10 +1,30 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.sklo/sklo",
-  "title": "Sklo",
-  "description": "Shared memory vault across Cursor, Claude, ChatGPT, Codex and Gemini: recall past team decisions.",
+  "title": "Sklo — Shared AI Memory Vault",
+  "description": "Shared AI memory across Cursor, Claude, ChatGPT, Codex, Gemini, Slack & meetings. Hooks + MCP.",
   "version": "3.4.5",
   "websiteUrl": "https://sklo.app",
+  "repository": {
+    "url": "https://github.com/sklo-app/sklo",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://sklo.app/icon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://sklo.app/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
