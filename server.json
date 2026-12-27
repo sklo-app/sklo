@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "app.sklo/sklo",
+  "title": "Sklo",
+  "description": "Shared memory vault across Cursor, Claude, ChatGPT, Codex and Gemini: recall past team decisions.",
+  "version": "3.4.5",
+  "websiteUrl": "https://sklo.app",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sklo.app/mcp"
+    }
+  ]
+}

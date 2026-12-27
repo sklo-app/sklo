@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "sklo": {
+      "type": "http",
+      "url": "https://sklo.app/mcp"
+    }
+  }
+}
