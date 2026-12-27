@@ -7,7 +7,8 @@
   "websiteUrl": "https://sklo.app",
   "repository": {
     "url": "https://github.com/sklo-app/sklo",
-    "source": "github"
+    "source": "github",
+    "id": "1513901318"
   },
   "icons": [
     {
