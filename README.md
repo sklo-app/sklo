@@ -111,6 +111,14 @@ Per-tool setup: https://sklo.app/connectors.md
 
 More detail: [Sklo vs Mem0](https://sklo.app/vs/mem0) · [Sklo vs CLAUDE.md](https://sklo.app/vs/claude-md) · [Recall benchmarks](https://sklo.app/benchmarks)
 
+## Pricing
+
+- **Free:** 2 connected apps or integrations, 1 personal vault (1,500 memories, 60 recalls a day).
+- **Pro, $19/month ($15/month billed yearly):** up to 10 apps and integrations (including Slack, Fireflies and Linear), 50,000 memories, 5 vaults, 1,500 recalls a day.
+- **Team, $39/seat/month:** unlimited apps and integrations, shared team vaults with 1-click invites, 500k+ memories, 10,000 recalls a day, priority support and team vault controls. SAML SSO available on request.
+
+Every new account starts with a 15-day Pro trial, no card needed. Need custom deployments, a DPA, or enterprise security requirements? Contact us at [contact@sklo.app](mailto:contact@sklo.app).
+
 ## Privacy and control
 
 - Mute or exclude any chat, project or Slack channel from the console or with `sklo_conversation_rules`.
