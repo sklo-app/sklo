@@ -15,7 +15,7 @@ This repository holds Sklo's public install docs, ready-made MCP configs for eac
 ## Use cases
 
 1. **Solo multi-tool coding.** Plan in ChatGPT or Claude, build in Cursor or Claude Code, review in Codex or Gemini. Each tool sees what you decided in the others, without hand-maintaining `CLAUDE.md`, Cursor rules or `AGENTS.md` files.
-2. **A team "company brain".** Decisions from Slack threads, Fireflies meeting transcripts and Linear issues show up in every teammate's coding agent before it writes code that contradicts them.
+2. **Team memory from Slack, meetings and Linear.** Decisions from Slack threads, Fireflies meeting transcripts and Linear issues show up in every teammate's coding agent before it writes code that contradicts them. See https://sklo.app/teams.
 3. **Personal knowledge.** Obsidian notes, Notion pages, GitHub PRs and issues, and your AI chats live in one vault you can search from any tool.
 4. **Web and mobile continuity.** Start a thread in ChatGPT, Claude or Gemini on your phone or in the browser, and pick it up in a desktop coding tool with the context intact.
 5. **Multi-agent and autonomous workflows.** Pi, OpenCode, Antigravity and custom MCP agents share one memory. Newer decisions replace older ones, and every memory links back to its verbatim source (`memory_get_raw`).
@@ -106,14 +106,14 @@ Per-tool setup: https://sklo.app/connectors.md
 
 ## How Sklo compares
 
-| | Rules files (`CLAUDE.md`, Cursor rules, `AGENTS.md`) | Built-in ChatGPT / Claude memory | Developer memory platforms (Mem0, Zep, Letta) | **Sklo** |
-|---|---|---|---|---|
-| Works across Cursor, Claude, ChatGPT, Codex & Gemini | One tool per file | No (that vendor's apps only) | Via their MCP servers and SDKs | **Yes, 19 connectors** |
-| Adds context before your AI answers | Whole file at session start | Inside that one app | Mostly when the agent calls a tool | **Before every turn, via hooks** |
-| Syncs Slack, Linear & Fireflies | No | No | Varies (Zep has Slack and Linear) | **Yes, built in** |
-| Retires outdated decisions | Manual | Manual | Partly | **Yes (supersession graph)** |
+| | Rules files (`CLAUDE.md`, Cursor rules, `AGENTS.md`) | Supermemory | claude-mem | Mem0 | **Sklo** |
+|---|---|---|---|---|---|
+| Syncs Slack, Linear and Fireflies | No | No connector for these (has Granola meeting notes) | No standalone connectors | No built-in connectors | **Yes: Slack, Linear and Fireflies sync into a shared vault** |
+| Team sharing | Commit the file to git | Team spaces; Pro and Max up to 3 people, Scale ($399/month) for more | TeamBrain, $49/seat (2-seat min) | Shared per-repo pool in its Claude Code plugin | **Team vaults, $39 per person per month** |
+| When memory reaches a coding agent | Whole file at session start | Before each prompt in Claude Code, Codex, OpenCode; Cursor after the first tool result | Session start plus file history before reads; per-prompt recall opt-in | Before the first response of a session, then on search | **Before each prompt in Claude Code, Codex, Antigravity, OpenCode and Pi; in Cursor when a chat starts** |
+| ChatGPT, Claude and Gemini on the web | No | Hosted MCP (browser extension retired Sep 2026) | Remote MCP with Cloud Sync | OpenMemory Chrome extension | **Remote MCP plus a browser extension** |
 
-More detail: [Sklo vs Mem0](https://sklo.app/vs/mem0) · [Sklo vs CLAUDE.md](https://sklo.app/vs/claude-md) · [Recall benchmarks](https://sklo.app/benchmarks)
+*Checked January 1, 2027 against each product's own pricing pages and docs.* More detail: [Sklo vs Supermemory](https://sklo.app/vs/supermemory) · [Sklo vs claude-mem](https://sklo.app/vs/claude-mem) · [Sklo vs Mem0](https://sklo.app/vs/mem0) · [Sklo vs CLAUDE.md](https://sklo.app/vs/claude-md) · [Best memory for Claude Code](https://sklo.app/guides/best-memory-for-claude-code) · [Recall benchmarks](https://sklo.app/benchmarks)
 
 ## Pricing
 
@@ -121,12 +121,14 @@ More detail: [Sklo vs Mem0](https://sklo.app/vs/mem0) · [Sklo vs CLAUDE.md](htt
 - **Pro, $19/month ($15/month billed yearly):** up to 10 apps and integrations (including Slack, Fireflies and Linear), 50,000 memories, 5 vaults, 1,500 recalls a day.
 - **Team, $39/seat/month:** unlimited apps and integrations, shared team vaults with 1-click invites, 500k+ memories, 10,000 recalls a day, priority support and team vault controls. SAML SSO available on request.
 
-Every new account starts with a 15-day Pro trial, no card needed. Need custom deployments, a DPA, or enterprise security requirements? Contact us at [contact@sklo.app](mailto:contact@sklo.app).
+Every new account starts with a 15-day Pro trial, no card needed. Sklo does not offer self-hosting or VPC deployment today. Need a DPA or have enterprise security requirements? Contact us at [contact@sklo.app](mailto:contact@sklo.app).
 
 ## Privacy and control
 
 - Mute or exclude any chat, project or Slack channel from the console or with `sklo_conversation_rules`.
 - Delete any memory with `memory_forget` or from the console.
+- Hooks run only at session start, prompt submit and the end of a turn: never on tool calls, so Sklo never approves or blocks your agent's commands, and it fails open.
+- Sklo never uses screen recording or macOS Accessibility.
 - `~/.local/bin/sklo uninstall --target all` removes only Sklo's entries; add `~/.local/bin/sklo logout --uninstall --purge-runtime` to remove credentials and the runtime too.
 
 Details: https://sklo.app/security
@@ -137,6 +139,7 @@ Details: https://sklo.app/security
 - Agent setup playbook: https://sklo.app/install.md
 - All 19 connectors: https://sklo.app/connectors.md
 - Security and privacy: https://sklo.app/security.md
+- Guides: [Sklo for teams](https://sklo.app/teams) · [Claude Code team memory](https://sklo.app/guides/claude-code-team-memory)
 - Setup guides: [Cursor + Claude Code](https://sklo.app/connect/cursor-and-claude-code) · [Slack → Cursor](https://sklo.app/connect/slack-to-cursor) · [ChatGPT → Cursor](https://sklo.app/connect/chatgpt-to-cursor) · [Fireflies → Claude Code](https://sklo.app/connect/fireflies-to-claude-code) · [Claude → Gemini](https://sklo.app/connect/claude-to-gemini)
 - Short index for LLMs: https://sklo.app/llms.txt
 
